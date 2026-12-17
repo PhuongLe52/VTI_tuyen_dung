@@ -71,6 +71,16 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px;border-
 .modal .apply-job{display:inline-block;background:var(--bg);border:1px solid var(--border);padding:4px 12px;border-radius:6px;font-size:.85rem;color:var(--accent);font-weight:600;}
 #viewApply[hidden]{display:none;}
 .modal .success{text-align:center;}
+
+.job-block.fulltime{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px 22px 22px;margin-top:44px;}
+.job-block.fulltime .job-card{background:var(--bg);}
+.block-head{margin-bottom:4px;}
+.block-head h3{margin-bottom:4px;}
+.block-head p{margin:2px 0 0;color:var(--muted);font-size:.9rem;}
+.count{display:inline-block;background:var(--accent2);color:#1c2b4a;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:10px;margin-left:8px;vertical-align:middle;}
+.job-block.fulltime .count{background:var(--accent);color:var(--card);}
+.region{margin:22px 0 4px;font-size:.95rem;color:var(--accent);display:flex;align-items:center;gap:6px;border-bottom:1px dashed var(--border);padding-bottom:6px;}
+.region .count{margin-left:0;}
 </style>
 </head>
 <body>
@@ -92,10 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px;border-
 </div>
 
 <main>
-  <section>
-    <h3>Vị trí đang tuyển</h3>
-    <div class="job-list" id="jobList"></div>
-  </section>
+  <div id="jobList"></div>
 
 </main>
 
@@ -135,19 +142,41 @@ const brands = ["Highlands Coffee","Phở 24","ALDO","The Coffee Bean & Tea Leaf
 document.getElementById('brands').innerHTML = brands.map(b=>`<span class="brand-tag">${b}</span>`).join('');
 
 const jobs = [
-  {title:"Admin Intern", location:"119 - 127 Nguyen Co Thach, An Khanh Ward, HCMC", type:"Internship",
+  {title:"Admin Intern", location:"119 - 127 Nguyen Co Thach, An Khanh Ward, HCMC", type:"Internship", category:"intern",
    jd:"Job Description:\n- Event Coordination Support: assist in organizing office events, brainstorm creative concepts (theme, activities, gifts), gather supplier quotes, process payments, support event logistics\n- Travel, coffee bill & PR process: collect travel-related documents and coffee bills; prepare and process payments\n- Reporting: collaborate with the technical team to prepare incident reports (description, photos, status, root cause analysis, solution, estimated repair costs)\n- Support office tasks: organize physical and digital files; track PRs and invoices for timely processing\n- Other tasks as assigned by supervisor\n\nRequirement:\n- Education: High school diploma (12/12), currently pursuing studies\n- Currently pursuing a degree in Business Administration, Office Management, or a related field\n- Skills: Microsoft Office (Word, Excel, PowerPoint); good communication skills, attention to detail\n- Basic English skills\n\nAllowance: 3,000,000 VND"},
-  {title:"Process Excellence & Transformation Intern", location:"119 - 127 Nguyen Co Thach, An Khanh Ward, HCMC", type:"Internship",
-   jd:"About the role:\nVTI Group's Process Excellence & Transformation (PEX) function is building the enterprise process architecture, maturity model, and governance framework. The PEX Intern will support the team across process transformation projects, process mapping, maturity assessment, and documentation, gaining hands-on exposure to enterprise-level Lean Six Sigma and BPM practice inside a fast-scaling Retail and F&B business.\n\nDuration: 3 months full-time; 6 months can be part-time (flexible for academic schedules)\n\nKey Responsibilities:\n- Provide general administrative and coordination support, including interviews, workshops, and working sessions with process owners and cross-functional stakeholders; help capture notes and action items\n- Help prepare PowerPoint and Excel deliverables, including training materials, report findings, and analysis from working sessions and workshops\n- Perform basic data analysis (Excel) to support diagnostic findings and identify improvement opportunities\n- Support the build-out and maintenance of the enterprise process taxonomy, including data entry, structuring, and QA checks\n- Assist in collecting, organizing, and validating maturity assessment inputs across functions (e.g., process documentation, governance, KPI)\n- Conduct research on process excellence frameworks (APQC PCF, Lean Six Sigma, BPM best practices) and summarize relevant benchmarks\n- Assist with SOP and process documentation drafting, formatting, and version control\n\nWhat You'll Gain:\n- Direct exposure to enterprise process architecture and maturity assessment for a leading Retail and F&B group in Vietnam\n- Hands-on practice with Lean Six Sigma, DMAIC, SIPOC, and BPM methodologies under experienced practitioners\n- Visibility into Function Heads and Executive Committee-facing strategic communication and diagnostic work\n- Mentorship from certified Lean Six Sigma professionals and the opportunity to build a professional portfolio\n- Potential pathway to a full-time Process Excellence Analyst / Associate role upon strong performance\n\nRequirements:\n- Education: Currently pursuing or recently completed a Bachelor's degree in Business Administration, Industrial Engineering, Operations Management, or a related field\n- Coursework or self-study in Lean Six Sigma, process management, or BPM is a plus (certification not required)\n- Fluent English in both speaking and writing is required; clear communication in Vietnamese\n- Strong proficiency in Microsoft Excel and PowerPoint; comfortable working with structured data and templates\n- Detail-oriented with strong organizational skills; comfortable managing structured documentation\n- Analytical mindset with curiosity about how businesses operate and improve\n- Able to work independently on defined tasks while collaborating with cross-functional stakeholders\n- Prior internship, coursework project, or extracurricular experience involving process improvement, operations, or data analysis is an advantage but not required\n\nAllowance: 3,000,000 VND"}
+  {title:"Process Excellence & Transformation Intern", location:"119 - 127 Nguyen Co Thach, An Khanh Ward, HCMC", type:"Internship", category:"intern",
+   jd:"About the role:\nVTI Group's Process Excellence & Transformation (PEX) function is building the enterprise process architecture, maturity model, and governance framework. The PEX Intern will support the team across process transformation projects, process mapping, maturity assessment, and documentation, gaining hands-on exposure to enterprise-level Lean Six Sigma and BPM practice inside a fast-scaling Retail and F&B business.\n\nDuration: 3 months full-time; 6 months can be part-time (flexible for academic schedules)\n\nKey Responsibilities:\n- Provide general administrative and coordination support, including interviews, workshops, and working sessions with process owners and cross-functional stakeholders; help capture notes and action items\n- Help prepare PowerPoint and Excel deliverables, including training materials, report findings, and analysis from working sessions and workshops\n- Perform basic data analysis (Excel) to support diagnostic findings and identify improvement opportunities\n- Support the build-out and maintenance of the enterprise process taxonomy, including data entry, structuring, and QA checks\n- Assist in collecting, organizing, and validating maturity assessment inputs across functions (e.g., process documentation, governance, KPI)\n- Conduct research on process excellence frameworks (APQC PCF, Lean Six Sigma, BPM best practices) and summarize relevant benchmarks\n- Assist with SOP and process documentation drafting, formatting, and version control\n\nWhat You'll Gain:\n- Direct exposure to enterprise process architecture and maturity assessment for a leading Retail and F&B group in Vietnam\n- Hands-on practice with Lean Six Sigma, DMAIC, SIPOC, and BPM methodologies under experienced practitioners\n- Visibility into Function Heads and Executive Committee-facing strategic communication and diagnostic work\n- Mentorship from certified Lean Six Sigma professionals and the opportunity to build a professional portfolio\n- Potential pathway to a full-time Process Excellence Analyst / Associate role upon strong performance\n\nRequirements:\n- Education: Currently pursuing or recently completed a Bachelor's degree in Business Administration, Industrial Engineering, Operations Management, or a related field\n- Coursework or self-study in Lean Six Sigma, process management, or BPM is a plus (certification not required)\n- Fluent English in both speaking and writing is required; clear communication in Vietnamese\n- Strong proficiency in Microsoft Excel and PowerPoint; comfortable working with structured data and templates\n- Detail-oriented with strong organizational skills; comfortable managing structured documentation\n- Analytical mindset with curiosity about how businesses operate and improve\n- Able to work independently on defined tasks while collaborating with cross-functional stakeholders\n- Prior internship, coursework project, or extracurricular experience involving process improvement, operations, or data analysis is an advantage but not required\n\nAllowance: 3,000,000 VND"},
+  {title:"Nhân viên Sales thị trường - Cà phê đóng gói", location:"Hải Phòng (phụ trách khu vực được giao, ưu tiên ứng viên ở gần địa bàn)", type:"Full-time", category:"fulltime", region:"Hải Phòng",
+   jd:"Thu nhập:\n- Lương cứng 8 – 10 triệu (Gross) + thưởng doanh số 3,8 – 7,2 triệu/tháng\n- Đạt 100% chỉ tiêu: thu nhập khoảng 13,5 – 15,5 triệu/tháng\n\nMô tả công việc:\n- Ghé thăm, chăm sóc các điểm bán trong khu vực\n- Kiểm tra hàng hóa, tồn kho, trưng bày\n- Chào hàng, hỗ trợ NPP mở rộng điểm bán mới\n- Thúc đẩy doanh số, đạt chỉ tiêu được giao\n- Báo cáo công việc hằng ngày cho quản lý\n\nYêu cầu:\n- Tốt nghiệp THPT trở lên\n- Có kinh nghiệm Sales/kinh doanh, ưu tiên FMCG\n- Giao tiếp tốt, chịu khó, chủ động, sẵn sàng đi thị trường\n- Có trách nhiệm, yêu thích công việc kinh doanh\n\nQuyền lợi:\n- Thưởng doanh số minh bạch, rõ ràng (áp dụng khi đạt từ 85% chỉ tiêu)\n- Đầy đủ BHXH, BHYT, BHTN theo quy định\n- Được đào tạo sản phẩm và kỹ năng bán hàng\n- Môi trường ổn định, có cơ hội phát triển"},
+  {title:"Nhân viên Kho (Warehouse Executive)", location:"Lô CN1F, CN1A, Cụm Công Nghiệp Quất Động Phần mở rộng, Xã Thượng Phúc, Thành phố Hà Nội", type:"Full-time", category:"fulltime", region:"Hà Nội",
+   jd:"Thai Kien Service (TKS) thuộc VTI Group cần thêm nhân viên kho tại Hà Nội.\n\nQuyền lợi:\n- Lương khoảng 9 triệu Gross\n- Cơm 35.000đ/ngày\n- Thử việc 1 tháng\n\nMô tả công việc:\n- Nhận hàng, soạn hàng theo đơn\n- Xếp hàng lên xe giao cửa hàng\n- Kiểm kê, sắp xếp kho theo nguyên tắc nhập trước xuất trước\n- Báo cáo tồn kho cho quản lý mỗi ngày\n\nYêu cầu:\n- Tốt nghiệp THPT, không cần kinh nghiệm\n- Nhanh nhẹn, trung thực, làm được việc tay chân, chịu được áp lực\n- Ưu tiên: biết lái xe nâng hoặc từng làm kho 1-3 năm"},
+  {title:"Logistics Executive", location:"Lô CN1F, CN1A, Cụm Công Nghiệp Quất Động Phần mở rộng, Xã Thượng Phúc, Thành phố Hà Nội", type:"Full-time (Temporary)", category:"fulltime", region:"Hà Nội",
+   jd:"Thai Kien Service (TKS) thuộc VTI Group cần thêm nhân sự cho vị trí Logistics Executive tại Hà Nội.\n\nQuyền lợi:\n- Lương khoảng 12 triệu Gross\n- Cơm 35.000đ/ngày\n- Phụ cấp 500.000đ/tháng (điện thoại, xăng xe)\n- Thử việc 2 tháng, giờ hành chính\n\nMô tả công việc:\n- Điều phối vận chuyển, giao hàng hằng ngày đến hệ thống cửa hàng\n- Làm việc với nhà vận chuyển, forwarding để hàng đi đúng hạn, đúng chi phí\n- Thực hiện kế hoạch chuyển kho nội bộ, kiểm soát chứng từ nhập xuất\n- Kết quả công việc đo bằng DIFOT, Vehicle Availability, Document Accuracy\n\nYêu cầu:\n- Tốt nghiệp Đại học, 3 năm kinh nghiệm ở vị trí tương tự\n- Tiếng Anh trung cấp, thành thạo Excel, Word\n- Cẩn thận, trung thực, chăm chỉ"},
+  {title:"Nhân viên QC", location:"Bình Dương", type:"Full-time", category:"fulltime", region:"Bình Dương",
+   jd:"Mô tả công việc:\n- Lập kế hoạch, thực hiện, giám sát, kiểm tra và thử nghiệm sản phẩm để xác nhận chất lượng, sự phù hợp với thông số kỹ thuật đã được duyệt\n- Xử lý khiếu nại sự không phù hợp qua hồ sơ, hệ thống theo dõi, gồm phân tích nguyên nhân gốc rễ và hành động khắc phục, phòng ngừa\n- Lập hồ sơ các hoạt động đảm bảo chất lượng, báo cáo và đánh giá nội bộ\n- Gửi báo cáo kết quả kiểm tra chất lượng từng lô hàng nhập kho cho các phòng ban liên quan\n- Theo dõi, quản lý rủi ro, duy trì và cập nhật báo cáo các vấn đề cho QA Manager\n\nYêu cầu:\n- Tốt nghiệp cao đẳng hoặc đại học chuyên ngành công nghệ thực phẩm, công nghệ sinh học\n- Có kiến thức về các tiêu chuẩn GMP, HACCP, ISO\n- 1 đến 2 năm kinh nghiệm trong ngành thực phẩm, bao bì hoặc đồ uống\n- Thành thạo Excel, Word, PowerPoint\n- Cẩn thận, tỉ mỉ, có kỹ năng tổ chức, giải quyết vấn đề\n\nThông tin khác:\n- Thử việc 2 tháng\n- Thời gian làm việc: ca 8 tiếng từ Thứ 2 - Thứ 7\n- Phụ cấp khác: xăng xe, điện thoại, cơm"}
 ];
 
 const jobList = document.getElementById('jobList');
-jobs.forEach((j,i)=>{
-  const el = document.createElement('div');
-  el.className='job-card';
-  el.innerHTML = `<div><h4>${j.title}</h4><div class="meta">${j.location} • ${j.type}</div></div><button class="btn" data-i="${i}">Xem chi tiết</button>`;
-  jobList.appendChild(el);
-});
+const regionOrder = ['Hải Phòng','Hà Nội','Bình Dương'];
+const cardHTML = (j,i)=>`<div class="job-card"><div><h4>${j.title}</h4><div class="meta">${j.location} • ${j.type}</div></div><button class="btn" data-i="${i}">Xem chi tiết</button></div>`;
+const blockHTML = (cls,title,desc,n,body)=>`<section class="job-block ${cls}"><div class="block-head"><h3>${title}<span class="count">${n} vị trí</span></h3><p>${desc}</p></div>${body}</section>`;
+const entries = jobs.map((j,i)=>({j,i}));
+const interns = entries.filter(x=>x.j.category==='intern');
+const fulltimes = entries.filter(x=>x.j.category==='fulltime');
+let out = '';
+if(interns.length){
+  out += blockHTML('intern','Thực tập sinh (Internship)','Chương trình thực tập dành cho sinh viên và bạn mới tốt nghiệp.',interns.length,
+    `<div class="job-list">${interns.map(x=>cardHTML(x.j,x.i)).join('')}</div>`);
+}
+if(fulltimes.length){
+  const regions = [...regionOrder, ...new Set(fulltimes.map(x=>x.j.region))].filter((r,k,a)=>a.indexOf(r)===k);
+  const groups = regions.map(r=>{
+    const items = fulltimes.filter(x=>x.j.region===r);
+    return items.length ? `<h4 class="region">${r}<span class="count">${items.length} vị trí</span></h4><div class="job-list">${items.map(x=>cardHTML(x.j,x.i)).join('')}</div>` : '';
+  }).join('');
+  out += blockHTML('fulltime','Nhân viên chính thức (Full-time)','Vị trí nhân viên chính thức, chia theo khu vực làm việc.',fulltimes.length,groups);
+}
+jobList.innerHTML = out;
 
 const overlay = document.getElementById('overlay');
 const modalEl = overlay.querySelector('.modal');
