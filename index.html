@@ -58,6 +58,19 @@ input,textarea{padding:10px;border-radius:8px;border:1px solid var(--border);bac
 .success{color:var(--success);font-weight:600;display:none;margin-top:8px;}
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px;border-top:1px solid var(--border);}
 .note{font-size:.78rem;color:var(--muted);margin-top:6px;}
+
+.modal{max-width:640px;}
+.modal .jd h5{margin:18px 0 6px;color:var(--accent);font-size:1rem;}
+.modal .jd p{margin:6px 0;}
+.modal .jd ul{margin:6px 0 6px;padding-left:20px;}
+.modal .jd li{margin-bottom:4px;}
+.modal .jd .allow{margin-top:16px;font-weight:700;color:var(--accent);}
+.modal form{border:none;padding:0;margin-top:14px;background:transparent;}
+.modal .back{background:none;border:none;color:var(--muted);cursor:pointer;padding:0;margin-bottom:10px;font-size:.88rem;}
+.modal .back:hover{color:var(--accent);}
+.modal .apply-job{display:inline-block;background:var(--bg);border:1px solid var(--border);padding:4px 12px;border-radius:6px;font-size:.85rem;color:var(--accent);font-weight:600;}
+#viewApply[hidden]{display:none;}
+.modal .success{text-align:center;}
 </style>
 </head>
 <body>
@@ -84,31 +97,36 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px;border-
     <div class="job-list" id="jobList"></div>
   </section>
 
-  <section id="applySection">
-    <h3>Ứng tuyển</h3>
-    <form id="applyForm">
-      <input type="hidden" id="jobTitleField">
-      <div class="field"><label>Vị trí ứng tuyển</label><input type="text" id="jobDisplay" readonly></div>
-      <div class="field"><label>Họ và tên</label><input type="text" id="fullName" required></div>
-      <div class="field"><label>Ngày tháng năm sinh</label><input type="date" id="dob" required></div>
-      <div class="field"><label>Email</label><input type="email" id="email" required></div>
-      <div class="field"><label>Số điện thoại</label><input type="tel" id="phone" required></div>
-      <div class="field"><label>CV (PDF)</label><input type="file" id="cvFile" accept="application/pdf" required></div>
-      <button type="submit" class="btn">Gửi hồ sơ</button>
-      <div class="success" id="successMsg">✓ Đã ghi nhận hồ sơ, cảm ơn bạn!</div>
-    </form>
-  </section>
 </main>
 
 <footer>© 2026 VTI - Việt Thái Quốc Tế. Trang demo tuyển dụng.</footer>
 
 <div class="overlay" id="overlay">
   <div class="modal">
-    <button class="close" id="closeModal">✕</button>
-    <h4 id="modalTitle"></h4>
-    <div class="meta" id="modalMeta"></div>
-    <pre id="modalBody"></pre>
-    <button class="btn" id="modalApplyBtn" style="margin-top:14px;">Ứng tuyển vị trí này</button>
+    <button class="close" id="closeModal" aria-label="Đóng">✕</button>
+
+    <div id="viewJD">
+      <h4 id="modalTitle"></h4>
+      <div class="meta" id="modalMeta"></div>
+      <div class="jd" id="modalBody"></div>
+      <button class="btn" id="modalApplyBtn" style="margin-top:18px;">Ứng tuyển vị trí này</button>
+    </div>
+
+    <div id="viewApply" hidden>
+      <button class="back" id="backBtn" type="button">← Quay lại mô tả công việc</button>
+      <h4>Ứng tuyển</h4>
+      <div class="apply-job" id="applyJobName"></div>
+      <form id="applyForm">
+        <input type="hidden" id="jobDisplay">
+        <div class="field"><label>Họ và tên</label><input type="text" id="fullName" required></div>
+        <div class="field"><label>Ngày tháng năm sinh</label><input type="date" id="dob" required></div>
+        <div class="field"><label>Email</label><input type="email" id="email" required></div>
+        <div class="field"><label>Số điện thoại</label><input type="tel" id="phone" required></div>
+        <div class="field"><label>CV (PDF)</label><input type="file" id="cvFile" accept="application/pdf" required></div>
+        <button type="submit" class="btn">Gửi hồ sơ</button>
+        <div class="success" id="successMsg">✓ Đã ghi nhận hồ sơ, cảm ơn bạn!</div>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -117,10 +135,10 @@ const brands = ["Highlands Coffee","Phở 24","ALDO","The Coffee Bean & Tea Leaf
 document.getElementById('brands').innerHTML = brands.map(b=>`<span class="brand-tag">${b}</span>`).join('');
 
 const jobs = [
-  {title:"Corporate Finance Intern", location:"119 - 127 Nguyen Co Thach, An Khanh Ward, HCMC", type:"Internship",
-   jd:"Mô tả công việc:\n- Hỗ trợ thực hiện nghiên cứu và phân tích ngành/kinh tế vĩ mô và công ty\n- Hỗ trợ chuẩn bị tài liệu cho các cuộc họp nội bộ và với đối tác bên ngoài (ví dụ: tài liệu thuyết trình, đề xuất đầu tư, pitchbooks, teasers, v.v.)\n- Hỗ trợ tổng hợp và phân tích dữ liệu, bao gồm thu thập dữ liệu liên quan và phối hợp với các nhóm chức năng khác\n- Tham gia phát triển và duy trì các mô hình tài chính và phân tích tài chính phục vụ cho việc phân tích đầu tư/quản lý danh mục đầu tư\n- Hỗ trợ các dự án phát sinh khi cần, cung cấp các phân tích và thông tin chi tiết về tài chính\n\nYêu cầu:\n- Sinh viên mới tốt nghiệp hoặc đang học năm cuối (có thể làm việc toàn thời gian tối thiểu 3 tháng), chuyên ngành Tài chính, Kinh doanh, Kiểm toán, Đầu tư hoặc các ngành liên quan được ưu tiên\n- Thành thạo tiếng Anh (kỹ năng viết và nói) và MS Office (Excel, PowerPoint)\n- Đam mê nghiên cứu, xử lý dữ liệu và phân tích thông tin\n\nTrợ cấp thực tập: 3,000,000 VND"},
+  {title:"Admin Intern", location:"119 - 127 Nguyen Co Thach, An Khanh Ward, HCMC", type:"Internship",
+   jd:"Job Description:\n- Event Coordination Support: assist in organizing office events, brainstorm creative concepts (theme, activities, gifts), gather supplier quotes, process payments, support event logistics\n- Travel, coffee bill & PR process: collect travel-related documents and coffee bills; prepare and process payments\n- Reporting: collaborate with the technical team to prepare incident reports (description, photos, status, root cause analysis, solution, estimated repair costs)\n- Support office tasks: organize physical and digital files; track PRs and invoices for timely processing\n- Other tasks as assigned by supervisor\n\nRequirement:\n- Education: High school diploma (12/12), currently pursuing studies\n- Currently pursuing a degree in Business Administration, Office Management, or a related field\n- Skills: Microsoft Office (Word, Excel, PowerPoint); good communication skills, attention to detail\n- Basic English skills\n\nAllowance: 3,000,000 VND"},
   {title:"Process Excellence & Transformation Intern", location:"119 - 127 Nguyen Co Thach, An Khanh Ward, HCMC", type:"Internship",
-   jd:"Job Description:\n- Provide general administrative and coordination support for interviews, workshops, and working sessions with process owners and cross-functional stakeholders; capture notes and action items\n- Help prepare PowerPoint and Excel deliverables, including training materials, report findings, and analysis from working sessions and workshops\n- Perform basic data analysis (Excel) to support diagnostic findings and identify improvement opportunities\n- Support the build-out and maintenance of the enterprise process taxonomy, including data entry, structuring, and QA checks\n- Assist in collecting, organizing, and validating maturity assessment inputs across functions (e.g., process documentation, governance, KPI)\n- Conduct research on process excellence frameworks (APQC PCF, Lean Six Sigma, BPM best practices) and summarize relevant benchmarks\n- Assist with SOP and process documentation drafting, formatting, and version control\n\nRequirement:\n- Education: Currently pursuing or recently completed a Bachelor's degree in Business Administration, Industrial Engineering, Operations Management, or a related field\n- Coursework or self-study in Lean Six Sigma, process management, or BPM is a plus (certification not required)\n- Strong proficiency in Microsoft Excel and PowerPoint; comfortable working with structured data and templates\n- Detail-oriented with strong organizational skills; comfortable managing structured documentation\n- Fluent English in both speaking and writing is required; clear communication in Vietnamese\n- Analytical mindset with curiosity about how businesses operate and improve\n- Able to work independently on defined tasks while collaborating with cross-functional stakeholders\n- Prior internship, coursework project, or extracurricular experience involving process improvement, operations, or data analysis is a plus but not required\n\nAllowance: 3,000,000 VND"}
+   jd:"About the role:\nVTI Group's Process Excellence & Transformation (PEX) function is building the enterprise process architecture, maturity model, and governance framework. The PEX Intern will support the team across process transformation projects, process mapping, maturity assessment, and documentation, gaining hands-on exposure to enterprise-level Lean Six Sigma and BPM practice inside a fast-scaling Retail and F&B business.\n\nDuration: 3 months full-time; 6 months can be part-time (flexible for academic schedules)\n\nKey Responsibilities:\n- Provide general administrative and coordination support, including interviews, workshops, and working sessions with process owners and cross-functional stakeholders; help capture notes and action items\n- Help prepare PowerPoint and Excel deliverables, including training materials, report findings, and analysis from working sessions and workshops\n- Perform basic data analysis (Excel) to support diagnostic findings and identify improvement opportunities\n- Support the build-out and maintenance of the enterprise process taxonomy, including data entry, structuring, and QA checks\n- Assist in collecting, organizing, and validating maturity assessment inputs across functions (e.g., process documentation, governance, KPI)\n- Conduct research on process excellence frameworks (APQC PCF, Lean Six Sigma, BPM best practices) and summarize relevant benchmarks\n- Assist with SOP and process documentation drafting, formatting, and version control\n\nWhat You'll Gain:\n- Direct exposure to enterprise process architecture and maturity assessment for a leading Retail and F&B group in Vietnam\n- Hands-on practice with Lean Six Sigma, DMAIC, SIPOC, and BPM methodologies under experienced practitioners\n- Visibility into Function Heads and Executive Committee-facing strategic communication and diagnostic work\n- Mentorship from certified Lean Six Sigma professionals and the opportunity to build a professional portfolio\n- Potential pathway to a full-time Process Excellence Analyst / Associate role upon strong performance\n\nRequirements:\n- Education: Currently pursuing or recently completed a Bachelor's degree in Business Administration, Industrial Engineering, Operations Management, or a related field\n- Coursework or self-study in Lean Six Sigma, process management, or BPM is a plus (certification not required)\n- Fluent English in both speaking and writing is required; clear communication in Vietnamese\n- Strong proficiency in Microsoft Excel and PowerPoint; comfortable working with structured data and templates\n- Detail-oriented with strong organizational skills; comfortable managing structured documentation\n- Analytical mindset with curiosity about how businesses operate and improve\n- Able to work independently on defined tasks while collaborating with cross-functional stakeholders\n- Prior internship, coursework project, or extracurricular experience involving process improvement, operations, or data analysis is an advantage but not required\n\nAllowance: 3,000,000 VND"}
 ];
 
 const jobList = document.getElementById('jobList');
@@ -132,29 +150,58 @@ jobs.forEach((j,i)=>{
 });
 
 const overlay = document.getElementById('overlay');
-const modalTitle = document.getElementById('modalTitle');
-const modalMeta = document.getElementById('modalMeta');
-const modalBody = document.getElementById('modalBody');
-const modalApplyBtn = document.getElementById('modalApplyBtn');
+const modalEl = overlay.querySelector('.modal');
+const viewJD = document.getElementById('viewJD');
+const viewApply = document.getElementById('viewApply');
 let currentJob = null;
+
+function renderJD(text){
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let html = '', inList = false;
+  text.split('\n').forEach(line=>{
+    const t = line.trim();
+    if(t.startsWith('- ')){
+      if(!inList){ html += '<ul>'; inList = true; }
+      html += '<li>' + esc(t.slice(2)) + '</li>';
+      return;
+    }
+    if(inList){ html += '</ul>'; inList = false; }
+    if(!t) return;
+    if(/^(Allowance|Trợ cấp)/.test(t)) html += '<p class="allow">' + esc(t) + '</p>';
+    else if(t.endsWith(':')) html += '<h5>' + esc(t) + '</h5>';
+    else html += '<p>' + esc(t) + '</p>';
+  });
+  if(inList) html += '</ul>';
+  return html;
+}
+
+function showView(which){
+  viewJD.hidden = which !== 'jd';
+  viewApply.hidden = which !== 'apply';
+  modalEl.scrollTop = 0;
+}
+function closeModal(){ overlay.classList.remove('show'); }
 
 jobList.addEventListener('click', e=>{
   const btn = e.target.closest('button[data-i]');
   if(!btn) return;
   currentJob = jobs[btn.dataset.i];
-  modalTitle.textContent = currentJob.title;
-  modalMeta.textContent = `${currentJob.location} • ${currentJob.type}`;
-  modalBody.textContent = currentJob.jd;
+  document.getElementById('modalTitle').textContent = currentJob.title;
+  document.getElementById('modalMeta').textContent = `${currentJob.location} • ${currentJob.type}`;
+  document.getElementById('modalBody').innerHTML = renderJD(currentJob.jd);
+  showView('jd');
   overlay.classList.add('show');
 });
-document.getElementById('closeModal').onclick = ()=>overlay.classList.remove('show');
-overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.classList.remove('show'); });
+document.getElementById('closeModal').onclick = closeModal;
+overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
 
-modalApplyBtn.onclick = ()=>{
+// Bấm "Ứng tuyển" trong JD -> hiện form ứng tuyển
+document.getElementById('modalApplyBtn').onclick = ()=>{
   document.getElementById('jobDisplay').value = currentJob.title;
-  overlay.classList.remove('show');
-  document.getElementById('applySection').scrollIntoView({behavior:'smooth'});
+  document.getElementById('applyJobName').textContent = currentJob.title;
+  showView('apply');
 };
+document.getElementById('backBtn').onclick = ()=> showView('jd');
 
 // ===== DÁN URL Web App của Google Apps Script vào đây (xem hướng dẫn) =====
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOzCJJxyMdRHiSVdvGtd4zKkh2HgTc6SikLSqJTGFdvvFUjKQpzNtKCm2J-h73ADyO/exec";
@@ -212,7 +259,7 @@ document.getElementById('applyForm').addEventListener('submit', async function(e
   this.reset();
   const msg = document.getElementById('successMsg');
   msg.style.display='block';
-  setTimeout(()=>msg.style.display='none', 4000);
+  setTimeout(()=>{ msg.style.display='none'; closeModal(); }, 2500);
 });
 </script>
 </body>
